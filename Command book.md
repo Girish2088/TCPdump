@@ -1,36 +1,76 @@
+# TCPDump Commands
 
+This document contains the most commonly used TCPDump commands for packet capturing and analysis.
+
+---
 
 # Basic Syntax
+
+## Purpose
+
+General syntax used to capture packets.
+
+## Syntax
 
 ```bash
 tcpdump [options] [filter]
 ```
 
-Example:
+## Example
 
 ```bash
 sudo tcpdump -i eth0
 ```
 
+## When to Use
+
+Whenever you want to capture packets from a network interface.
+
 ---
 
-# Starting a Capture
+# Capture Packets
 
-### Capture on Default Interface
+## Capture on Default Interface
+
+### Purpose
+
+Capture packets on the system's default network interface.
+
+### Command
 
 ```bash
 sudo tcpdump
 ```
 
-Starts capturing packets on the default network interface.
+---
 
-### Capture on a Specific Interface
+## Capture on a Specific Interface
+
+### Purpose
+
+Capture packets from a particular network interface.
+
+### Command
+
+```bash
+sudo tcpdump -i eth0
+```
+
+Example
 
 ```bash
 sudo tcpdump -i ens5
 ```
 
-Capture on all interfaces:
+---
+
+## Capture on All Interfaces
+
+### Purpose
+
+Capture packets from every available network interface.
+
+### Command
 
 ```bash
 sudo tcpdump -i any
@@ -38,31 +78,65 @@ sudo tcpdump -i any
 
 ---
 
-# Limiting Packet Capture
+# Limit Packet Capture
 
-Capture only a specific number of packets.
+## Purpose
+
+Stop capturing after a specific number of packets.
+
+Useful while practicing.
+
+### Syntax
+
+```bash
+sudo tcpdump -c <count>
+```
+
+### Example
 
 ```bash
 sudo tcpdump -c 10
 ```
 
-Example:
-
 ```bash
-sudo tcpdump -i ens5 -c 20
+sudo tcpdump -i eth0 -c 20
 ```
 
 ---
 
-# Saving & Reading Captures
+# Save Packet Capture
 
-### Save Capture
+## Purpose
+
+Save captured packets into a `.pcap` file.
+
+### Syntax
+
+```bash
+sudo tcpdump -w <file>.pcap
+```
+
+### Example
 
 ```bash
 sudo tcpdump -w traffic.pcap
 ```
 
-### Read Capture
+---
+
+# Read Saved Capture
+
+## Purpose
+
+Read packets from a previously saved capture file.
+
+### Syntax
+
+```bash
+tcpdump -r <file>.pcap
+```
+
+### Example
 
 ```bash
 tcpdump -r traffic.pcap
@@ -72,19 +146,35 @@ tcpdump -r traffic.pcap
 
 # Numeric Output
 
-Disable hostname resolution.
+## Disable Hostname Resolution
+
+### Purpose
+
+Display IP addresses instead of hostnames.
+
+### Command
 
 ```bash
 tcpdump -n
 ```
 
-Disable hostname and port resolution.
+---
+
+## Disable Hostname and Port Resolution
+
+### Purpose
+
+Display IP addresses and port numbers without resolving names.
+
+This is commonly used during analysis.
+
+### Command
 
 ```bash
 tcpdump -nn
 ```
 
-Example:
+Example
 
 ```bash
 tcpdump -r traffic.pcap -nn
@@ -94,19 +184,29 @@ tcpdump -r traffic.pcap -nn
 
 # Host Filters
 
-Any traffic involving a host:
+## Any Traffic From/To a Host
+
+### Command
 
 ```bash
 tcpdump host 192.168.1.10
 ```
 
-Source host:
+---
+
+## Source Host
+
+### Command
 
 ```bash
 tcpdump src host 192.168.1.10
 ```
 
-Destination host:
+---
+
+## Destination Host
+
+### Command
 
 ```bash
 tcpdump dst host 192.168.1.10
@@ -116,19 +216,29 @@ tcpdump dst host 192.168.1.10
 
 # Port Filters
 
-Any traffic on a port:
+## Any Traffic on a Port
+
+### Command
 
 ```bash
 tcpdump port 80
 ```
 
-Source port:
+---
+
+## Source Port
+
+### Command
 
 ```bash
 tcpdump src port 443
 ```
 
-Destination port:
+---
+
+## Destination Port
+
+### Command
 
 ```bash
 tcpdump dst port 53
@@ -138,37 +248,47 @@ tcpdump dst port 53
 
 # Protocol Filters
 
-TCP
+## TCP
 
 ```bash
 tcpdump tcp
 ```
 
-UDP
+---
+
+## UDP
 
 ```bash
 tcpdump udp
 ```
 
-ICMP
+---
+
+## ICMP
 
 ```bash
 tcpdump icmp
 ```
 
-ARP
+---
+
+## ARP
 
 ```bash
 tcpdump arp
 ```
 
-IPv4
+---
+
+## IPv4
 
 ```bash
 tcpdump ip
 ```
 
-IPv6
+---
+
+## IPv6
 
 ```bash
 tcpdump ip6
@@ -178,19 +298,29 @@ tcpdump ip6
 
 # Logical Operators
 
-AND
+## AND
+
+Match packets satisfying both conditions.
 
 ```bash
 tcpdump tcp and port 80
 ```
 
-OR
+---
+
+## OR
+
+Match packets satisfying either condition.
 
 ```bash
 tcpdump tcp or udp
 ```
 
-NOT
+---
+
+## NOT
+
+Exclude packets matching a condition.
 
 ```bash
 tcpdump not tcp
@@ -200,19 +330,23 @@ tcpdump not tcp
 
 # Packet Size Filters
 
-Large packets:
+## Large Packets
 
 ```bash
 tcpdump greater 1000
 ```
 
-Small packets:
+---
+
+## Small Packets
 
 ```bash
 tcpdump less 200
 ```
 
-Example:
+---
+
+## Example
 
 ```bash
 tcpdump tcp and greater 1500
@@ -222,19 +356,23 @@ tcpdump tcp and greater 1500
 
 # TCP Flag Filters
 
-Only SYN packets:
+## Only SYN Packets
 
 ```bash
 tcpdump "tcp[tcpflags] == tcp-syn"
 ```
 
-Contains SYN:
+---
+
+## Packets Containing SYN
 
 ```bash
 tcpdump "tcp[tcpflags] & tcp-syn != 0"
 ```
 
-Contains SYN or ACK:
+---
+
+## Packets Containing SYN or ACK
 
 ```bash
 tcpdump "tcp[tcpflags] & (tcp-syn|tcp-ack) != 0"
@@ -244,31 +382,43 @@ tcpdump "tcp[tcpflags] & (tcp-syn|tcp-ack) != 0"
 
 # Output Options
 
-Quick summary:
+## Quick Summary
 
 ```bash
 tcpdump -q
 ```
 
-Show Ethernet (MAC) header:
+---
+
+## Show Ethernet Header
+
+Displays MAC addresses.
 
 ```bash
 tcpdump -e
 ```
 
-Display packet payload as ASCII:
+---
+
+## Display Payload as ASCII
+
+Useful for viewing HTTP traffic.
 
 ```bash
 tcpdump -A
 ```
 
-Display payload in hexadecimal:
+---
+
+## Display Payload in Hexadecimal
 
 ```bash
 tcpdump -xx
 ```
 
-Display hexadecimal + ASCII:
+---
+
+## Display Payload in Hex + ASCII
 
 ```bash
 tcpdump -X
@@ -276,57 +426,73 @@ tcpdump -X
 
 ---
 
-# Practical Examples
+# Common Practical Commands
 
-Read capture with numeric output:
+## Read Capture with Numeric Output
 
 ```bash
 tcpdump -r traffic.pcap -nn
 ```
 
-Read first 10 packets:
+---
+
+## Read First 10 Packets
 
 ```bash
 tcpdump -r traffic.pcap -c 10 -nn
 ```
 
-Count TCP packets:
+---
+
+## Count TCP Packets
 
 ```bash
 tcpdump -r traffic.pcap tcp -nn | wc -l
 ```
 
-Show DNS traffic:
+---
+
+## Show DNS Traffic
 
 ```bash
 tcpdump -r traffic.pcap port 53 -nn
 ```
 
-Show ICMP traffic:
+---
+
+## Show ICMP Traffic
 
 ```bash
 tcpdump -r traffic.pcap icmp -nn
 ```
 
-Show HTTPS traffic:
+---
+
+## Show HTTPS Traffic
 
 ```bash
 tcpdump -r traffic.pcap tcp and port 443 -nn
 ```
 
-Display HTTP payload (ASCII):
+---
+
+## Display HTTP Payload (ASCII)
 
 ```bash
 tcpdump -r traffic.pcap tcp and port 80 -A -nn
 ```
 
-Display HTTP payload (Hex + ASCII):
+---
+
+## Display HTTP Payload (Hex + ASCII)
 
 ```bash
 tcpdump -r traffic.pcap tcp and port 80 -X -nn
 ```
 
-Display Ethernet headers:
+---
+
+## Display Ethernet Headers
 
 ```bash
 tcpdump -r traffic.pcap arp -e -nn
@@ -334,34 +500,38 @@ tcpdump -r traffic.pcap arp -e -nn
 
 ---
 
-# Command Cheat Sheet
+# Most Used Commands
 
-| Option | Purpose |
-|---------|---------|
-| `-i` | Capture on interface |
-| `-r` | Read `.pcap` file |
-| `-w` | Save capture |
-| `-c` | Capture limited packets |
-| `-n` | Disable hostname resolution |
-| `-nn` | Disable hostname & port resolution |
-| `host` | Filter by host |
-| `port` | Filter by port |
-| `tcp` | TCP packets |
-| `udp` | UDP packets |
-| `icmp` | ICMP packets |
-| `arp` | ARP packets |
-| `greater` | Packets larger than value |
-| `less` | Packets smaller than value |
-| `and` | Match both conditions |
-| `or` | Match either condition |
-| `not` | Exclude condition |
-| `-q` | Quick output |
-| `-e` | Show Ethernet header |
-| `-A` | ASCII output |
-| `-xx` | Hexadecimal output |
-| `-X` | Hex + ASCII output |
+```bash
+sudo tcpdump
 
+sudo tcpdump -i eth0
 
-- Use `-w` to save captures and `-r` to analyze them later.
-- `-nn` is commonly used during analysis to prevent DNS and port name resolution.
-- Combining filters and output options makes packet analysis faster and more effective.
+sudo tcpdump -i any
+
+sudo tcpdump -c 20
+
+sudo tcpdump -w capture.pcap
+
+tcpdump -r capture.pcap
+
+tcpdump -nn
+
+tcpdump host <IP>
+
+tcpdump port 80
+
+tcpdump tcp
+
+tcpdump udp
+
+tcpdump icmp
+
+tcpdump arp
+
+tcpdump tcp and port 80
+
+tcpdump -A
+
+tcpdump -X
+```
