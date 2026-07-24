@@ -106,10 +106,4 @@ It does **not** stop or modify the traffic.
 - Different protocols can appear together in a single capture.
 - Press `Ctrl + C` to stop capturing and view the capture summary.
 
----
 
-## Interview Question
-
-### What happens when you run `sudo tcpdump` without any filters?
-
-It captures all packets on the selected (or default) network interface until the capture is stopped.
