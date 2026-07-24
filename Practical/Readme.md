@@ -1,31 +1,34 @@
-# TCPDump Practical Labs
+# TCPDump Practical
 
-This section contains hands-on labs demonstrating common TCPDump use cases.
+After learning the basics of TCPDump, I wanted to see how different protocols actually look during packet capture.
 
-Each lab includes:
+These small labs are just my practice while learning TCPDump.
 
-- Objective
-- Command(s)
-- Steps to perform
-- Expected Output
-- Explanation
-- Screenshot
+Each folder contains:
+
+- What I wanted to observe
+- The command I used
+- Steps to reproduce it
+- What I observed
+- Screenshots
 
 ---
 
 ## Labs
 
-1. Capture All Traffic
-2. Capture ICMP (Ping)
-3. Capture DNS Queries
-4. Capture HTTP Requests
-5. Capture HTTPS Traffic
-6. Capture ARP Requests
-7. Save Packets to a PCAP File
-8. Read a PCAP File
-9. Filter by Host
-10. Filter by Port
-11. Observe the TCP Three-Way Handshake
-12. Capture Only SYN Packets
+- Capture All Traffic
+- Capture ICMP (Ping)
+- Capture DNS Queries
+- Capture HTTP Requests
+- Capture HTTPS Traffic
+- Capture ARP Requests
+- Save Capture to a `.pcap` File
+- Read a `.pcap` File
+- Filter by Host
+- Filter by Port
+- Observe TCP Three-Way Handshake
+- Capture SYN Packets
 
-These labs demonstrate practical TCPDump usage for network troubleshooting, protocol analysis, and packet inspection.
+---
+
+I'm adding more labs as I learn new protocols and TCPDump features.
